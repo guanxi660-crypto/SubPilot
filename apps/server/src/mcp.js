@@ -187,12 +187,6 @@ async function authPat(env, request) {
     const raw = auth.slice(7).trim();
     if (!raw) return null;
 
-    // 兼容直接用SUB_PILOT 主令牌调试：仅当显式配置 MCP_ALLOW_MAIN_TOKEN=1
-    const main = String(env.SUBPILOT_TOKEN || '');
-    if (env.MCP_ALLOW_MAIN_TOKEN === '1' && main && safeEqual(raw, main)) {
-        return { id: 'main', name: '主访问令牌', scope: 'write' };
-    }
-
     if (!raw.startsWith('spp_')) return null;
     const snap = await loadSnapshot(env);
     const list = snap?.settings?.mcp?.tokens;
@@ -371,7 +365,6 @@ async function runTool(env, auth, name, args, request) {
 
         case 'settings.get': {
             const copy = JSON.parse(JSON.stringify(s));
-            if (copy.ai?.apiKey) copy.ai.apiKey = '***';
             if (copy.sync?.gist?.token) copy.sync.gist.token = '***';
             if (copy.sync?.webdav?.pass) copy.sync.webdav.pass = '***';
             if (copy.telegram?.botToken) copy.telegram.botToken = '***';
@@ -413,9 +406,18 @@ export async function handleMcp(request, env) {
         );
     }
 
+    // 按实际字节数判定：chunked 传输不带 Content-Length，上面那次预检拦不住
+    let raw;
+    try {
+        raw = await request.arrayBuffer();
+    } catch {
+        return rpcError(null, -32700, '请求体读取失败');
+    }
+    if (raw.byteLength > MAX_BODY) return fail('请求体过大（上限 8 MiB）', 413);
+
     let body;
     try {
-        body = await request.json();
+        body = JSON.parse(new TextDecoder().decode(raw));
     } catch {
         return rpcError(null, -32700, 'JSON 解析失败');
     }

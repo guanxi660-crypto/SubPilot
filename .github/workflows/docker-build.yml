@@ -6,7 +6,7 @@
 #   3. 推到 GHCR（ghcr.io/<owner>/subpilot）。
 #
 # 镜像 tag 规则（metadata-action）：
-#   - dev 分支 push         →  branch-dev, latest
+#   - main 分支 push        →  main, latest
 #   - 根 package.json version →  0.1.17（每次构建自动读取，随版本升级）
 #   - tag v1.2.3            →  1.2.3
 #   - 所有构建              →  sha-<短哈希>

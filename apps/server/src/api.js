@@ -101,14 +101,8 @@ function withShareCode(snap, { content, ...rest }, { request, env } = {}) {
 
 export function publicSettings(settings) {
     const s = JSON.parse(JSON.stringify(settings || {}));
-    const ai = s.ai || {};
-    s.ai = {
-        baseUrl: ai.baseUrl || '',
-        model: ai.model || '',
-        hasApiKey: !!ai.apiKey,
-        apiKeyMask: maskSecret(ai.apiKey),
-        allowScript: ai.allowScript !== false,
-    };
+    delete s.ai;
+    delete s.mcp;
     const sync = s.sync || {};
     s.sync = {
         provider: sync.provider || 'none',
@@ -174,7 +168,7 @@ export async function handleApi(request, env, ctx, { method, path, query }) {
                 'json-process',
                 'sce-delegate',
                 'share',
-                'ai',
+                'mcp',
                 'sync',
                 'telegram',
             ],
@@ -742,12 +736,6 @@ export async function handleApi(request, env, ctx, { method, path, query }) {
                 if (typeof inc.publicBaseUrl === 'string') cur.publicBaseUrl = inc.publicBaseUrl.trim();
                 if (typeof inc.defaultConfig === 'string') cur.defaultConfig = inc.defaultConfig.trim();
 
-                if (isPlainObject(inc.ai)) {
-                    if (typeof inc.ai.baseUrl === 'string') cur.ai.baseUrl = inc.ai.baseUrl.trim();
-                    if (typeof inc.ai.model === 'string') cur.ai.model = inc.ai.model.trim();
-                    if (typeof inc.ai.allowScript === 'boolean') cur.ai.allowScript = inc.ai.allowScript;
-                    cur.ai.apiKey = mergeSecret(inc.ai.apiKey, cur.ai.apiKey);
-                }
                 if (isPlainObject(inc.sync)) {
                     if (['none', 'gist', 'webdav'].includes(inc.sync.provider)) {
                         cur.sync.provider = inc.sync.provider;
@@ -798,7 +786,6 @@ export async function handleApi(request, env, ctx, { method, path, query }) {
 
 export function exportableSettings(settings) {
     const s = isPlainObject(settings) ? settings : {};
-    const ai = isPlainObject(s.ai) ? s.ai : {};
     const sync = isPlainObject(s.sync) ? s.sync : {};
     const gist = isPlainObject(sync.gist) ? sync.gist : {};
     const dav = isPlainObject(sync.webdav) ? sync.webdav : {};
@@ -807,7 +794,6 @@ export function exportableSettings(settings) {
         subBackend: String(s.subBackend || ''),
         publicBaseUrl: String(s.publicBaseUrl || ''),
         defaultConfig: String(s.defaultConfig || ''),
-        ai: { baseUrl: String(ai.baseUrl || ''), model: String(ai.model || '') },
         sync: {
             provider: String(sync.provider || 'none'),
             gist: { gistId: String(gist.gistId || '') },
@@ -853,16 +839,6 @@ function mergeSettings(cur, inc, stats) {
             n += 1;
         }
     }
-    if (isPlainObject(inc.ai)) {
-        for (const k of ['baseUrl', 'model']) {
-            if (typeof inc.ai[k] === 'string') {
-                cur.ai[k] = inc.ai[k].trim();
-                n += 1;
-            }
-        }
-        
-    }
-
     if (isPlainObject(inc.sync)) {
         if (isPlainObject(inc.sync.gist) && typeof inc.sync.gist.gistId === 'string') {
             cur.sync.gist.gistId = inc.sync.gist.gistId.trim();

@@ -2,7 +2,7 @@
     <div class="p-6 md:p-10 max-w-4xl mx-auto">
         <div>
             <h1 class="text-2xl font-bold">设置</h1>
-            <p class="text-slate-500 text-sm mt-1">外观、分发与 AI 接口</p>
+            <p class="text-slate-500 text-sm mt-1">外观、分发与 MCP</p>
         </div>
 
         <!-- 外观 -->

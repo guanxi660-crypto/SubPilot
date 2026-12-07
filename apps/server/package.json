@@ -7,10 +7,10 @@
     "scripts": {
         "dev": "wrangler dev -c wrangler.dev.jsonc --port 8795 --persist-to=.wrangler/state",
         "deploy": "wrangler deploy -c wrangler.jsonc",
-        "tail": "wrangler tail -c wrangler.jsonc"
+        "tail": "wrangler tail -c wrangler.jsonc",
+        "start": "node --disable-warning=ExperimentalWarning node/server.js"
     },
     "dependencies": {
-
         "@jitl/quickjs-wasmfile-release-sync": "^0.32.0",
         "quickjs-emscripten": "^0.32.0",
         "yaml": "^2.6.1"

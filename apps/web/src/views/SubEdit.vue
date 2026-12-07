@@ -43,7 +43,7 @@
                  预览卡片因此要 flex-col，让节点列表 flex-1 吃掉多出来的高度，
                  列表超出时自己滚（不再把卡片撑高）。 -->
             <div
-                class="grid lg:grid-cols-3 lg:grid-rows-[minmax(0,1fr)] gap-4 mt-6 items-stretch grow basis-0 min-h-[680px]"
+                class="grid lg:grid-cols-3 lg:grid-rows-[minmax(0,1fr)] gap-4 mt-6 items-stretch lg:grow lg:basis-0 lg:min-h-[680px]"
                 :class="jsonFlexNone ? 'mb-16' : ''"
                 :style="gridMinH != null ? { minHeight: `${gridMinH}px` } : undefined"
             >
@@ -51,7 +51,7 @@
                      自身保持内容自然高（不被右列拉高），顶对齐网格顶，
                      放弃底边对齐限制（页面随 JSON 向下拉伸） -->
                 <div
-                    class="card p-6 fade-up lg:col-span-1 flex flex-col min-h-0 relative"
+                    class="card p-6 fade-up lg:col-span-1 flex flex-col lg:min-h-0 relative"
                     :class="jsonFlexNone ? 'lg:self-start' : 'lg:self-stretch'"
                 >
                     <div class="flex items-center gap-3 flex-wrap shrink-0">
@@ -86,14 +86,14 @@
                      才是「确定高度」，OperatorEditor 的 fill（h-full + 内部
                      overflow-auto）才滚得起来。3:1 的分法是按内容定的：
                      节点内容编辑器吃大头，JSON 卡片保持它原本约 190px 的观感。 -->
-                <div class="lg:col-span-2 flex flex-col gap-4 min-h-0">
+                <div class="lg:col-span-2 flex flex-col gap-4 lg:min-h-0">
                     <!-- 基本信息：默认 flex-[3] 与 JSON 卡按 3:1 分高度；
                          手动拉伸节点内容后改为 flex-none（高度=内容）：
                          向上拖编辑器缩小时 JSON 卡吃剩余，向下拖时网格被顶高、
                          JSON 卡高度不变整体下移，两种情况底边都保持对齐。 -->
                     <div
-                        class="card p-5 fade-up min-h-0 flex flex-col"
-                        :class="contentEdH == null ? 'flex-[3]' : 'lg:flex-none'"
+                        class="card p-5 fade-up lg:min-h-0 flex flex-col"
+                        :class="contentEdH == null ? 'lg:flex-[3]' : 'lg:flex-none'"
                         style="--d:100ms"
                     >
                         <div class="text-sm font-semibold mb-3 shrink-0">基本信息</div>
@@ -128,7 +128,7 @@
                             </div>
                         </div>
 
-                        <div v-if="form.source === 'remote'" class="mt-3 flex-1 min-h-0 flex flex-col">
+                        <div v-if="form.source === 'remote'" class="mt-3 lg:flex-1 lg:min-h-0 flex flex-col">
                             <label class="text-xs text-slate-500 shrink-0">订阅地址（一行一个，可填多个）</label>
                             <NodeContentEditor
                                 v-model="form.url"
@@ -156,7 +156,7 @@
                         <div
                             v-else
                             ref="contentEdWrap"
-                            class="mt-3 flex-1 min-h-0 flex flex-col relative"
+                            class="mt-3 lg:flex-1 lg:min-h-0 flex flex-col relative"
                             :class="contentEdH == null ? '' : 'lg:flex-none'"
                         >
                             <!-- h-6 固定行高：按钮常驻（切换态高度变化不顶行），拖动换算不差像素 -->
@@ -204,7 +204,7 @@
                          3:1 的 flex 比例不知道内容需求，会把顶高的空间全塞给
                          信息卡、JSON 卡永远只有 1/4 继续内滚，所以必须在这里切。 -->
                     <div
-                        class="card p-5 fade-up flex-1 min-h-[240px] flex flex-col"
+                        class="card p-5 fade-up lg:flex-1 lg:min-h-0 min-h-[240px] flex flex-col"
                         :class="jsonFlexNone ? 'lg:flex-none' : ''"
                         style="--d:150ms"
                     >
@@ -214,7 +214,7 @@
                                 对节点做筛选、排序、重命名；格式转换交给转换后端
                             </span>
                         </div>
-                        <div class="mt-3 flex-1 min-h-0 flex flex-col">
+                        <div class="mt-3 lg:flex-1 lg:min-h-0 flex flex-col">
                             <OperatorEditor v-model="form.process" fill />
                         </div>
                     </div>

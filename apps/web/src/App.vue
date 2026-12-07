@@ -184,7 +184,7 @@ const nav = [
     { to: '/files', label: '文件', icon: '▦' },
     { to: '/converter', label: '转换', icon: '⇄' },
     { to: '/sync', label: '同步', icon: '⇅' },
-    { to: '/ai', label: 'AI', icon: '✦' },
+    { to: '/mcp', label: 'MCP', icon: '⚡' },
     { to: '/settings', label: '设置', icon: '⚙' },
 ];
 </script>

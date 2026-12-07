@@ -1,24 +1,25 @@
 # SubPilot
 
-> **当前分支 `main`** —— Cloudflare Worker 部署版（KV 存储 + QuickJS WASM 脚本沙箱）
-> · Docker / Node.js 自建部署请看 [`dev` 分支](../../tree/dev)
+> **单分支、双运行时** —— 同一份代码既可部署到 Cloudflare Worker（KV 存储），
+> 也可 Docker / Node.js 自建（SQLite 存储）。路由层 `src/router.js` 运行时无关，
+> Worker 入口 `src/index.js` 与 Node 入口 `apps/server/node/server.js` 共用同一份逻辑。
 
-一体化订阅管理面板：**订阅管理 · 节点拼接（组合）· 格式转换 · 文件与文档管理 · AI 助手**。
+一体化订阅管理面板：**订阅管理 · 节点拼接（组合）· 格式转换 · 文件与文档管理 · MCP 接入**。
 
-前端是 Vue 3 单页应用；后端部署到 **Cloudflare Worker**，存储用 KV。
+前端是 Vue 3 单页应用；后端支持 **Cloudflare Worker** 与 **Node / Docker** 两种部署。
 
 ```
 浏览器（Vue 3 SPA）
-  订阅 · 组合 · 文件 · 转换 · 同步 · AI 助手 · 设置
+  订阅 · 组合 · 文件 · 转换 · 同步 · MCP · 设置
         │
         │  /api/*（Bearer 令牌）
         ▼
-SubPilot Worker ───────────────────────────────────────────────
-   ├── 存储        KV（Cloudflare）
+SubPilot 服务端 ───────────────────────────────────────────────
+   ├── 存储        Worker: KV / Node: SQLite
    │               订阅 / 组合 / 文件 / 成品 / 分享码 / 设置
    ├── 节点处理    解析 + JSON 算子链（筛选 / 排序 / 重命名 / 去重 / 自定义脚本 …）
    ├── 文档管理    规则集 / 模板 / 片段，生成链接与分享链接
-   ├── AI 助手     OpenAI 兼容接口 SSE 代理（API Key 不下发浏览器）
+   ├── MCP 接入    Streamable HTTP JSON-RPC + PAT，供 Claude Code / Codex 等调用
    ├── 同步推送    Gist / WebDAV 备份恢复、Telegram 推送
    └── 转换        调用转换后端 ──► Clash / sing-box / Shadowrocket …
                      ▲
@@ -40,7 +41,7 @@ SubPilot Worker ─────────────────────�
 | --- | --- |
 | ![概览](shots/11-概览-玻璃.png) | ![订阅](shots/02-订阅.png) |
 | ![订阅编辑](shots/03-订阅编辑.png) | ![转换](shots/06-转换.png) |
-| ![文件](shots/05-文件.png) | ![AI 助手](shots/08-AI助手.png) |
+| ![文件](shots/05-文件.png) | ![MCP](shots/08-AI助手.png) |
 
 更多页面与亮色 / 暗色 / 玻璃三种主题的对比见 [shots/](shots/)。
 
@@ -71,9 +72,13 @@ SubPilot Worker ─────────────────────�
 
 ### Docker / Node.js 自建部署
 
-> Docker、Node.js、免费容器平台（Render / Railway / Koyeb 等）的部署方式已移至
-> [`dev` 分支](../../tree/dev#部署)。该分支包含 SQLite 存储、Dockerfile、docker-compose.yml、
-> Node 适配层（`apps/server/node/`）以及对应的 README 说明。
+同一分支即包含自建部署所需的一切：SQLite 存储（`node:sqlite` 内置）、`Dockerfile`、
+`docker-compose.yml`、Node 适配层（`apps/server/node/`）。
+
+```bash
+cp .env.example .env          # 填 SUBPILOT_TOKEN
+docker compose up -d --build  # 或 npm run build && npm start
+```
 
 ### 混输兼容说明（订阅混源时的输出格式与客户端兼容性）
 

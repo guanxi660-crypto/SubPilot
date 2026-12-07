@@ -7,7 +7,7 @@ import Collections from './views/Collections.vue';
 import Files from './views/Files.vue';
 import Converter from './views/Converter.vue';
 import Sync from './views/Sync.vue';
-import AIAssistant from './views/AIAssistant.vue';
+import Mcp from './views/Mcp.vue';
 import Settings from './views/Settings.vue';
 
 // 用 hash 路由：单 Worker 下 assets 的 SPA 回退已开，但 hash 路由省掉服务端
@@ -22,7 +22,7 @@ export const router = createRouter({
         { path: '/files', component: Files, meta: { title: '文件' } },
         { path: '/converter', component: Converter, meta: { title: '转换' } },
         { path: '/sync', component: Sync, meta: { title: '同步' } },
-        { path: '/ai', component: AIAssistant, meta: { title: 'AI 助手' } },
+        { path: '/mcp', component: Mcp, meta: { title: 'MCP 接入' } },
         { path: '/settings', component: Settings, meta: { title: '设置' } },
         { path: '/login', component: Login },
     ],

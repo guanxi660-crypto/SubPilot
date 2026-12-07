@@ -15,7 +15,7 @@
             <button
                 class="btn-ghost !py-1.5 text-xs"
                 :disabled="!list.length"
-                title="把当前算子链存成自定义模板，之后可一键套用，也能交给 AI 改"
+                title="把当前算子链存成自定义模板，之后可一键套用"
                 @click="openSaveAs"
             >☆ 存为模板</button>
             <button class="btn-ghost !py-1.5 text-xs" @click="addRaw">+ 自定义 JSON</button>
@@ -184,7 +184,7 @@
                 <div class="text-sm font-semibold">存为自定义模板</div>
                 <div class="text-[11px] text-slate-500 mt-1 leading-relaxed">
                     把当前 {{ list.length }} 个算子存成模板。之后可以在「⚡ 套用模板」里一键套用，
-                    也能交给 AI 助手继续修改。
+                    也能一键套用。
                 </div>
                 <div class="mt-4 space-y-3">
                     <label class="block">
@@ -266,7 +266,7 @@
                             </div>
                         </div>
 
-                        <!-- 自定义：可选中编辑 / 套用 / 交给 AI / 删除 -->
+                        <!-- 自定义：可选中编辑 / 套用 / 删除 -->
                         <div>
                             <div class="flex items-center gap-2">
                                 <div class="text-xs font-medium text-slate-400">自定义模板（{{ customTemplates.length }}）</div>
@@ -320,12 +320,6 @@
                                 >只读 · 可套用</span>
                                 <div class="ml-auto flex gap-1.5">
                                     <button class="btn-ghost !py-1 text-[11px]" @click="applySelected">套用</button>
-                                    <button
-                                        v-if="manager.selKind === 'custom'"
-                                        class="btn-ghost !py-1 text-[11px]"
-                                        title="跳到 AI 助手，让它帮你改这个模板"
-                                        @click="editWithAiSelected"
-                                    >AI 编辑</button>
                                     <button
                                         v-if="manager.selKind === 'custom'"
                                         class="btn-ghost !py-1 text-[11px] !text-rose-300/80"
@@ -675,13 +669,6 @@ function askDeleteSelected() {
             }
         },
     });
-}
-
-/** 交给 AI：跳到 AI 助手并把该模板设为对话目标（AIAssistant 读 query.template） */
-function editWithAiSelected() {
-    const name = manager.selName;
-    closeManager();
-    router.push({ path: '/ai', query: { template: name } });
 }
 
 function removeOp(i) {

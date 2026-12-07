@@ -17,6 +17,7 @@ import { buildLinks, resolveSourceRefs, adhocSpec, publicBase, convertedBackendL
 import { OPERATOR_TYPES, PROCESS_PRESETS } from './operators.js';
 import { handleTemplates, sanitizeProcess } from './templates.js';
 import { isScriptSupported } from './scriptrun.js';
+import { createPat } from './mcp.js';
 
 import serverPkg from '../package.json' with { type: 'json' };
 
@@ -151,6 +152,11 @@ export async function handleApi(request, env, ctx, { method, path, query }) {
     const body = method === 'GET' || method === 'DELETE' ? {} : await readJson(request);
 
     
+
+    if (method === 'GET' && seg[0] === 'utils' && seg[1] === 'mcp-tools') {
+        const { MCP_TOOLS } = await import('./mcp.js');
+        return ok({ tools: MCP_TOOLS.map((t) => ({ name: t.name, scope: t.scope, description: t.description })) });
+    }
 
     if (method === 'GET' && seg[0] === 'utils' && seg[1] === 'env') {
         const snap = await loadSnapshot(env);
@@ -680,6 +686,45 @@ export async function handleApi(request, env, ctx, { method, path, query }) {
     }
 
     
+
+    // ---- MCP PAT 管理（网页令牌鉴权后可用）----
+    if (seg[0] === 'mcp' && seg[1] === 'tokens') {
+        if (method === 'GET') {
+            const snap = await loadSnapshot(env);
+            const list = snap?.settings?.mcp?.tokens || [];
+            return ok(list.map((t) => ({
+                id: t.id,
+                name: t.name,
+                scope: t.scope,
+                createdAt: t.createdAt,
+                expiresAt: t.expiresAt || null,
+            })));
+        }
+        if (method === 'POST') {
+            const scope = body?.scope === 'write' ? 'write' : 'read';
+            const name = String(body?.name || '').trim();
+            if (!name) return fail('Token 名称不能为空');
+            if (name.length > 60) return fail('Token 名称过长（最多 60 字符）');
+            const created = await createPat(env, { name, scope, expiresAt: body?.expiresAt || null });
+            return ok(created);
+        }
+        if (method === 'DELETE') {
+            const id = String(seg[2] || '').trim();
+            if (!id) return fail('缺少 Token id');
+            let removed = false;
+            await mutate(env, (s) => {
+                s.settings = s.settings || {};
+                s.settings.mcp = s.settings.mcp || { tokens: [] };
+                const list = Array.isArray(s.settings.mcp.tokens) ? s.settings.mcp.tokens : [];
+                const next = list.filter((t) => t.id !== id);
+                removed = next.length !== list.length;
+                s.settings.mcp.tokens = next;
+            });
+            if (!removed) return fail('Token 不存在', 404);
+            return ok({ deleted: id });
+        }
+        return fail('不支持的方法', 405);
+    }
 
     if (seg[0] === 'settings') {
         if (method === 'GET') {

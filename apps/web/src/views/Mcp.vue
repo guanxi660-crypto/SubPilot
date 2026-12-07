@@ -124,7 +124,10 @@ const newScope = ref('read');
 const creating = ref(false);
 const freshToken = ref('');
 
-const endpoint = computed(() => `${location.origin}/mcp`);
+// 站点配置了 publicBaseUrl（反代/自定义域）时优先用它：客户端拿到的地址
+// 必须是外部可达的，不能是浏览器当前命中的内网地址。
+const publicBase = ref('');
+const endpoint = computed(() => `${(publicBase.value || location.origin).replace(/\/+$/, '')}/mcp`);
 const snippet = computed(() => {
     const t = freshToken.value || '<你的 Token>';
     return JSON.stringify(
@@ -159,6 +162,12 @@ async function copy(text) {
 }
 
 async function load() {
+    try {
+        const s = await api('/api/settings');
+        publicBase.value = s.data?.publicBaseUrl || '';
+    } catch {
+        // 设置读不到就退回当前 origin
+    }
     try {
         const r = await api('/api/mcp/tokens');
         tokens.value = r.data || [];

@@ -41,7 +41,7 @@ SubPilot 服务端 ────────────────────�
 | --- | --- |
 | ![概览](shots/11-概览-玻璃.png) | ![订阅](shots/02-订阅.png) |
 | ![订阅编辑](shots/03-订阅编辑.png) | ![转换](shots/06-转换.png) |
-| ![文件](shots/05-文件.png) | ![MCP](shots/08-AI助手.png) |
+| ![文件](shots/05-文件.png) | ![MCP](shots/08-MCP.png) |
 
 更多页面与亮色 / 暗色 / 玻璃三种主题的对比见 [shots/](shots/)。
 

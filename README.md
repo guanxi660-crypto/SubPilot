@@ -179,6 +179,30 @@ Fork 本仓库后通过 Cloudflare Workers Builds 部署时，如果构建报 `v
   `cd apps/web && npm install`（Deploy command 维持 `npx wrangler deploy`）；
 - 或把 **Build command** 改为 `cd apps/web && npm install && npm run build`。
 
+## MCP 接入
+
+面板内置 MCP 服务端（Streamable HTTP，JSON-RPC 2.0），可把 SubPilot 接到
+Claude Code / Codex / OpenClaw 等支持 MCP 的客户端，让模型直接读写订阅。
+
+- 入口：`POST <站点地址>/mcp`，鉴权 `Authorization: Bearer <PAT>`
+- 令牌在网页「MCP」页创建，分 `read`（只读）/ `write`（可增删改）两档，明文只显示一次
+- 方法：`initialize` / `ping` / `tools/list` / `tools/call`；`GET`、`DELETE` 返回 405
+
+```json
+{
+  "mcpServers": {
+    "subpilot": {
+      "type": "http",
+      "url": "https://your-domain/mcp",
+      "headers": { "Authorization": "Bearer spp_xxx" }
+    }
+  }
+}
+```
+
+工具：`meta.whoami`、`subs.list|get|preview|create|update|delete`、`collections.list`、
+`files.list`、`convert.link`、`settings.get`、`stats.get`。
+
 ### 本地开发
 
 ```bash

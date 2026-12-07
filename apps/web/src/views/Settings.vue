@@ -88,7 +88,7 @@
 </template>
 
 <script setup>
-import { computed, onMounted, reactive, ref } from 'vue';
+import { onMounted, reactive, ref } from 'vue';
 import { useRouter } from 'vue-router';
 import { useMessage } from 'naive-ui';
 import { api, setToken, auth } from '../stores/auth.js';
@@ -156,7 +156,6 @@ async function save() {
 }
 
 onMounted(async () => {
-    document.addEventListener('click', onDocClick);
     await loadSettings();
     loadEnv(true);
 });

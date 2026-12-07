@@ -3,7 +3,7 @@ import { reactive } from 'vue';
 // 访问令牌（SUBPILOT_TOKEN），存 localStorage。
 // key 前缀统一用 sp_（SubPilot）—— 全站 localStorage key 共用一个命名空间，
 // 另见 stores/theme.js（sp_theme）、views/Subs.vue（sp_subs_cols）、
-// views/AIAssistant.vue（sp_sessions: / sp_chat_last）。
+// views/Mcp.vue。
 export const auth = reactive({
     token: localStorage.getItem('sp_token') || '',
     get configured() {

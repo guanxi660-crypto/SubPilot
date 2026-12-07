@@ -22,12 +22,12 @@ function prune(now) {
 
 export function rateLimitKey(ip, path) {
     const p = String(path || '');
-    const family = p.startsWith('/ai/')
-        ? '/ai'
-        : p === '/sub' || p.startsWith('/sub/')
-          ? '/sub'
-          : p.startsWith('/api/sync/')
-            ? '/api/sync'
+    const family = p === '/sub' || p.startsWith('/sub/')
+        ? '/sub'
+        : p.startsWith('/api/sync/')
+          ? '/api/sync'
+          : p === '/mcp'
+            ? '/mcp'
             : '/api';
     return `${String(ip || 'unknown')}|${family}`;
 }

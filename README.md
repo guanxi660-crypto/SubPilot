@@ -268,6 +268,18 @@ scripts/             回归与截图脚本
 shots/               README 截图
 ```
 
+## 截图复现
+
+README 里的截图由 `scripts/shots.mjs` 自动生成（播种演示数据 → Playwright 逐页截图）。
+想在自己的部署上复现或更新截图：
+
+```bash
+npm run shots          # 需要先 build（读取 apps/web/dist）并启动本地服务 :8795
+                       # 令牌默认 dev-local-token，可用 SHOTS_TOKEN 环境变量覆盖
+```
+
+脚本带安全守门：库里有非演示数据时会拒绝清空并列出清单（`SHOTS_FORCE=1` 强制放行）。
+
 ## 常见问题
 
 **Fork 后用 Workers Builds 部署，报 `vite: not found`**

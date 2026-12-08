@@ -20,7 +20,7 @@
                                     SubPilot
                                 </div>
                                 <div class="text-[11px] text-slate-500 mt-1 tracking-wider">
-                                    AI · SUBSCRIPTION
+                                    SUBSCRIPTION
                                 </div>
                             </div>
                         </div>

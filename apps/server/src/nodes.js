@@ -492,6 +492,7 @@ export const REGIONS = [
     { code: 'TR', flag: '🇹🇷', kw: ['土耳其', 'turkey', 'tr', 'tur', '伊斯坦布尔', '🇹🇷'] },
     { code: 'BR', flag: '🇧🇷', kw: ['巴西', 'brazil', 'br', 'bra', '圣保罗', '🇧🇷'] },
     { code: 'AR', flag: '🇦🇷', kw: ['阿根廷', 'argentina', 'ar', 'arg', '🇦🇷'] },
+    { code: 'CL', flag: '🇨🇱', kw: ['智利', 'chile', 'cl', '圣地亚哥', '圣地亚哥', '🇨🇱'] },
     { code: 'MX', flag: '🇲🇽', kw: ['墨西哥', 'mexico', 'mx', '🇲🇽'] },
     { code: 'IL', flag: '🇮🇱', kw: ['以色列', 'israel', 'il', '🇮🇱'] },
     { code: 'AE', flag: '🇦🇪', kw: ['阿联酋', '阿聯酋', 'united arab emirates', 'uae', 'ae', '迪拜', '🇦🇪'] },
